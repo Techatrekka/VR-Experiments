@@ -1,0 +1,102 @@
+[gd_scene load_steps=18 format=3 uid="uid://ntnx7uix46h7"]
+
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_3bkgk"]
+[ext_resource type="Texture2D" uid="uid://idtqx1gpknfq" path="res://Assets/panorama4.jpg" id="1_wyukf"]
+[ext_resource type="PackedScene" uid="uid://cc3uftb633ofn" path="res://player.tscn" id="2_s380t"]
+[ext_resource type="Script" path="res://addons/godot-xr-tools/objects/pickable.gd" id="3_sclu8"]
+[ext_resource type="Script" path="res://addons/godot-xr-tools/objects/grab_points/grab_point.gd" id="4_fns2y"]
+[ext_resource type="AudioStream" uid="uid://bpawh3468sjev" path="res://Sounds/Music/Ambient Vol10 Nuvion Sleep Cut 30.wav" id="5_wbicv"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_boh6y"]
+panorama = ExtResource("1_wyukf")
+
+[sub_resource type="Sky" id="Sky_r0ocm"]
+sky_material = SubResource("PanoramaSkyMaterial_boh6y")
+
+[sub_resource type="Environment" id="Environment_xby7c"]
+background_mode = 2
+sky = SubResource("Sky_r0ocm")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_1eiht"]
+size = Vector3(1, 1, 0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2s0qu"]
+points = PackedVector3Array(0.5, 0.5, 0.25, 0.5, 0.5, -0.25, -0.5, 0.5, 0.25, 0.5, -0.5, 0.25, 0.5, -0.5, -0.25, -0.5, 0.5, -0.25, -0.5, -0.5, 0.25, -0.5, -0.5, -0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e462j"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wk7es"]
+material = SubResource("StandardMaterial3D_e462j")
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ppa2y"]
+points = PackedVector3Array(0.05, 0.05, 0.05, 0.05, 0.05, -0.05, -0.05, 0.05, 0.05, 0.05, -0.05, 0.05, 0.05, -0.05, -0.05, -0.05, 0.05, -0.05, -0.05, -0.05, 0.05, -0.05, -0.05, -0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhw8x"]
+albedo_color = Color(0.389287, 0.389287, 0.389287, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yg4vs"]
+material = SubResource("StandardMaterial3D_dhw8x")
+size = Vector2(10, 10)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1hp3g"]
+points = PackedVector3Array(-5, 0, -5, -5, 0, 5, 5, 0, -5, 5, 0, 5)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_xby7c")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="StartXR" parent="." instance=ExtResource("1_3bkgk")]
+
+[node name="XROrigin3D" parent="." instance=ExtResource("2_s380t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92326, 0.286785)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0623496, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285575, 0)
+mesh = SubResource("BoxMesh_1eiht")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285575, 0)
+shape = SubResource("ConvexPolygonShape3D_2s0qu")
+
+[node name="XRToolsPickable" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0437, 0)
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("3_sclu8")
+second_hand_grab = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XRToolsPickable"]
+mesh = SubResource("BoxMesh_wk7es")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="XRToolsPickable"]
+shape = SubResource("ConvexPolygonShape3D_ppa2y")
+
+[node name="XRToolsGrabPoint" type="Marker3D" parent="XRToolsPickable"]
+script = ExtResource("4_fns2y")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0557266, -0.0889995, 0.00119126)
+mesh = SubResource("PlaneMesh_yg4vs")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0608431, -0.0889996, 0.00372589)
+shape = SubResource("ConvexPolygonShape3D_1hp3g")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_wbicv")
+volume_db = -12.261
+autoplay = true

@@ -1,0 +1,43 @@
+[gd_scene load_steps=9 format=3 uid="uid://cc3uftb633ofn"]
+
+[ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="1_fkm1d"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="2_dto37"]
+[ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_u1ukb"]
+[ext_resource type="PackedScene" uid="uid://fiul51tsyoop" path="res://addons/godot-xr-tools/functions/function_teleport.tscn" id="3_euemu"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="4_6pnuk"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_7hnk6"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="5_y0ak6"]
+[ext_resource type="PackedScene" uid="uid://c2q5phg8w08o" path="res://addons/godot-xr-tools/functions/movement_jump.tscn" id="7_hl3mo"]
+
+[node name="Player" type="XROrigin3D"]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+
+[node name="LeftHandController" type="XRController3D" parent="."]
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="LeftHandController" instance=ExtResource("1_fkm1d")]
+
+[node name="FunctionPickup" parent="LeftHandController/LeftHand" instance=ExtResource("2_dto37")]
+
+[node name="FunctionTeleport" parent="LeftHandController/LeftHand" instance=ExtResource("3_euemu")]
+player_height = 1.4
+player_radius = 0.25
+
+[node name="MovementDirect" parent="LeftHandController/LeftHand" instance=ExtResource("4_6pnuk")]
+strafe = true
+
+[node name="RightHandController" type="XRController3D" parent="."]
+tracker = &"right_hand"
+
+[node name="RightHand2" parent="RightHandController" instance=ExtResource("2_u1ukb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.114682, -0.0163107, -0.0524978)
+
+[node name="FunctionPickup" parent="RightHandController/RightHand2" instance=ExtResource("2_dto37")]
+
+[node name="MovementTurn" parent="RightHandController/RightHand2" instance=ExtResource("5_7hnk6")]
+turn_mode = 2
+
+[node name="MovementJump" parent="RightHandController/RightHand2" instance=ExtResource("7_hl3mo")]
+
+[node name="PlayerBody" parent="." instance=ExtResource("5_y0ak6")]
